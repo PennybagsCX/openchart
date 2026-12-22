@@ -7,6 +7,7 @@
     "app",
     "server",
     "platform/desktop",
+    "platform/web",
     "demo/*"
   ],
   "overrides": {
