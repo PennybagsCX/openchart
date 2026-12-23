@@ -100,6 +100,7 @@
     "./data/providers/local": "./data/providers/local/index.ts",
     "./data/providers/local/market": "./data/providers/local/market/index.ts",
     "./data/providers/binance/datasets/definitions": "./data/providers/binance/datasets/definitions/index.ts",
+    "./data/providers/hyperliquid/datasets/definitions": "./data/providers/hyperliquid/datasets/definitions/index.ts",
     "./data/providers/yfinance/datasets/definitions": "./data/providers/yfinance/datasets/definitions/index.ts",
     "./data/providers/openchart/datasets/definitions": "./data/providers/openchart/datasets/definitions/index.ts",
     "./data/providers/tradingview/datasets/definitions": "./data/providers/tradingview/datasets/definitions/index.ts"
