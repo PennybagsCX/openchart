@@ -1,0 +1,3 @@
+# Local web profile data and build output (root .gitignore also covers dist/).
+data/
+dist/
