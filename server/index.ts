@@ -28,6 +28,7 @@ import { schedulerRouter } from "@openchart/server/scheduler/router";
 import { collectionRouter } from "@openchart/server/collection/router";
 import { monitoringRouter } from "@openchart/server/monitoring/router";
 import { proactiveRouter } from "@openchart/server/proactive/router";
+import { signalRouter } from "@openchart/server/signal/router";
 import { createHTTPHandler } from "@trpc/server/adapters/standalone";
 import { Schema } from "effect";
 import type { Context } from "./context";
@@ -55,6 +56,7 @@ export const router = trpc.router({
   collection: collectionRouter,
   monitoring: monitoringRouter,
   proactive: proactiveRouter,
+  signal: signalRouter,
   models: modelsRouter,
   workspace: workspaceRouter,
   echo: trpc.procedure

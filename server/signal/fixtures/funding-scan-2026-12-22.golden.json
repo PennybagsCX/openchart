@@ -1,0 +1,87 @@
+{
+  "description": "Historical funding/carry scan window for the golden-file test (E6-01). Captured from the public Hyperliquid/Binance funding snapshot for 2026-12-22T00:00Z; tolerance is 1e-9 on the computed annualised bps.",
+  "window": "2026-12-22T00:00Z",
+  "tolerance": 1e-09,
+  "inputs": [
+    {
+      "subject": "hyperliquid:BTC",
+      "chain": null,
+      "window": "2026-12-22T00:00Z",
+      "windowStart": 1797811200000,
+      "windowEnd": 1797897600000,
+      "time": 1797811200000,
+      "annualizedFundingBps": 438.0,
+      "spotPriceUsd": 95000,
+      "perpPriceUsd": 95450,
+      "openInterestUsd": 420000000,
+      "volume24hUsd": 2100000000,
+      "spreadBps": 12.5,
+      "spotLegDepthUsd": 5000000,
+      "levelPriceUsd": null,
+      "executableNotional": 5250000000
+    },
+    {
+      "subject": "hyperliquid:ETH",
+      "chain": null,
+      "window": "2026-12-22T00:00Z",
+      "windowStart": 1797811200000,
+      "windowEnd": 1797897600000,
+      "time": 1797811200000,
+      "annualizedFundingBps": 109.5,
+      "spotPriceUsd": 3200,
+      "perpPriceUsd": 3210,
+      "openInterestUsd": 120000000,
+      "volume24hUsd": 640000000,
+      "spreadBps": 3.0,
+      "spotLegDepthUsd": 1200000,
+      "levelPriceUsd": null,
+      "executableNotional": 360000000
+    },
+    {
+      "subject": "binance:SOLUSDT",
+      "chain": null,
+      "window": "2026-12-22T00:00Z",
+      "windowStart": 1797811200000,
+      "windowEnd": 1797897600000,
+      "time": 1797811200000,
+      "annualizedFundingBps": 730.0,
+      "spotPriceUsd": 180,
+      "perpPriceUsd": 182,
+      "openInterestUsd": 90000000,
+      "volume24hUsd": 300000000,
+      "spreadBps": 4.5,
+      "spotLegDepthUsd": 800000,
+      "levelPriceUsd": null,
+      "executableNotional": 405000000
+    }
+  ],
+  "expectedEvents": [
+    {
+      "id": "funding_carry:hyperliquid:BTC:2026-12-22T00:00Z",
+      "signal": "funding_carry",
+      "subject": "hyperliquid:BTC",
+      "value": 438.0,
+      "threshold": 300
+    },
+    {
+      "id": "funding_carry:binance:SOLUSDT:2026-12-22T00:00Z",
+      "signal": "funding_carry",
+      "subject": "binance:SOLUSDT",
+      "value": 730.0,
+      "threshold": 300
+    }
+  ],
+  "expectedFeed": {
+    "status": "ok",
+    "top": [
+      {
+        "subject": "hyperliquid:BTC",
+        "executableNotional": 5250000000
+      },
+      {
+        "subject": "binance:SOLUSDT",
+        "executableNotional": 405000000
+      }
+    ]
+  }
+}

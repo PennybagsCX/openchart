@@ -87,6 +87,8 @@
     "./monitoring": "./monitoring/monitoring.ts",
     "./monitoring/*": "./monitoring/*.ts",
     "./proactive/*": "./proactive/*.ts",
+    "./signal/*": "./signal/*.ts",
+    "./alerting/*": "./alerting/*.ts",
     "./resources/alert-rule/*": "./resources/alert-rule/*.ts",
     "./resources/indicator/*": "./resources/indicator/*.ts",
     "./resources/alert-event/*": "./resources/alert-event/*.ts",
