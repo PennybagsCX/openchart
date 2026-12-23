@@ -66,12 +66,19 @@ in settings.
 
 - Symbology: perp coin names as the venue publishes them (`BTC`, `ETH`), not
   `BTCUSDT`; `currency` is USD and `venue` is Hyperliquid. The venue advertises
-  size precision (`szDecimals`) only, not a price tick size.
+  size precision (`szDecimals`) only, not a price tick size. The symbol is the
+  native coin name: it is never rewritten through a canonical map, so the chart
+  search shows `BTC` with venue `Hyperliquid` beside `BTCUSDT` hits from Binance.
+- Currency: perps are USD-margined, so `currency` is `USD`; this is the
+  documented assumption for the v1 provider (HL spot, not implemented, would
+  carry the real quote asset).
 - Bars: intervals `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `1d`, `1W` and `1M`
   (`1s` is not offered). Candle reads cap at 5,000 buckets per request and
   page. Live updates stream over the candle WebSocket.
-- No calendar: `feed.calendar.get` reports `Feed.SourceUnavailable` for
-  Hyperliquid, the same 503 Binance returns.
+- No calendar: the provider declares bars and symbology only, so
+  `feed.calendar.get` reports `Feed.SourceUnavailable` for Hyperliquid (503),
+  the same honest no-calendar route Binance returns. There is no synthetic 24h
+  calendar, so the chart draws no session badge or shading for HL.
 - Rate limits: four in-flight requests with 429 backoff; the venue asked us to
   keep to roughly one request per second.
 
