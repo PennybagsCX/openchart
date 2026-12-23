@@ -7,6 +7,7 @@ export default defineConfig({
   schema: [
     "./agent/**/schema.ts",
     "./access/credential/schema.ts",
+    "./access/keltar/schema.ts",
     "./resources/**/schema.ts",
   ],
   out: "./db/migration",

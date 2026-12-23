@@ -57,6 +57,10 @@ import { Database } from "./db/database";
 import * as Events from "./events/events";
 import { layer as integrationLayer } from "@openchart/server/access/integration/layer";
 import type { Integration } from "@openchart/server/access/integration";
+import {
+  layer as keltarLayer,
+  type Configuration as KeltarConfiguration,
+} from "@openchart/server/access/keltar/layer";
 
 /** Options that select process-owned resources for one server runtime. */
 export interface RuntimeOptions {
@@ -84,6 +88,8 @@ export interface RuntimeOptions {
   readonly auth?: Omit<AuthConfiguration, "resetConnections">;
   /** Independent billing API endpoint; omitted hosts expose unavailable Billing. */
   readonly billing?: BillingConfiguration;
+  /** KeltarHQ auth/billing settings; the hosted billing portal base URL and auth rate limits. */
+  readonly keltar?: KeltarConfiguration;
 }
 
 function makeDatabaseLayer(root: string, options: RuntimeOptions) {
@@ -195,6 +201,9 @@ function makeApplicationLayer(options: RuntimeOptions) {
         Layer.provideMerge(makeFeedLayer(options, database)),
         Layer.provideMerge(
           makeAccessLayer(options).pipe(Layer.provideMerge(database)),
+        ),
+        Layer.provideMerge(
+          keltarLayer(options.keltar).pipe(Layer.provideMerge(database)),
         ),
         Layer.provideMerge(Events.layer),
         Layer.provideMerge(makeConfigLayer(root, options)),

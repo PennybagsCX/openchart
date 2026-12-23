@@ -1,8 +1,10 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "acda3cab-1bec-40d0-88c9-5dba861ab7f6",
-  "prevIds": ["c1a107e8-7461-4704-add6-ccc64be634cf"],
+  "id": "06d8509c-9b96-46cf-8a50-5be572e646dd",
+  "prevIds": [
+    "acda3cab-1bec-40d0-88c9-5dba861ab7f6"
+  ],
   "ddl": [
     {
       "name": "agent_permission_grants",
@@ -38,6 +40,42 @@
     },
     {
       "name": "credential",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_account",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_api_key",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_session",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_sign_in_token",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_subscription",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_usage_counter",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_usage_event",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_user_state",
+      "entityType": "tables"
+    },
+    {
+      "name": "keltar_webhook_event",
       "entityType": "tables"
     },
     {
@@ -745,6 +783,536 @@
       "name": "time_updated",
       "entityType": "columns",
       "table": "credential"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "keltar_account"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "email",
+      "entityType": "columns",
+      "table": "keltar_account"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'owner'",
+      "generated": null,
+      "name": "role",
+      "entityType": "columns",
+      "table": "keltar_account"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "keltar_account"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "deleted_at",
+      "entityType": "columns",
+      "table": "keltar_account"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "keltar_api_key"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "account_id",
+      "entityType": "columns",
+      "table": "keltar_api_key"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "name",
+      "entityType": "columns",
+      "table": "keltar_api_key"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "prefix",
+      "entityType": "columns",
+      "table": "keltar_api_key"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "key_hash",
+      "entityType": "columns",
+      "table": "keltar_api_key"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "'member'",
+      "generated": null,
+      "name": "role",
+      "entityType": "columns",
+      "table": "keltar_api_key"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "keltar_api_key"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "revoked_at",
+      "entityType": "columns",
+      "table": "keltar_api_key"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "keltar_session"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "account_id",
+      "entityType": "columns",
+      "table": "keltar_session"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "token_hash",
+      "entityType": "columns",
+      "table": "keltar_session"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "keltar_session"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "expires_at",
+      "entityType": "columns",
+      "table": "keltar_session"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "revoked_at",
+      "entityType": "columns",
+      "table": "keltar_session"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "token_hash",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "purpose",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "address",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "email",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "message",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "expires_at",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "consumed_at",
+      "entityType": "columns",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "account_id",
+      "entityType": "columns",
+      "table": "keltar_subscription"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "plan",
+      "entityType": "columns",
+      "table": "keltar_subscription"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "status",
+      "entityType": "columns",
+      "table": "keltar_subscription"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "processor_subscription_id",
+      "entityType": "columns",
+      "table": "keltar_subscription"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "processor_customer_id",
+      "entityType": "columns",
+      "table": "keltar_subscription"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "current_period_end",
+      "entityType": "columns",
+      "table": "keltar_subscription"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "table": "keltar_subscription"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "account_id",
+      "entityType": "columns",
+      "table": "keltar_usage_counter"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "kind",
+      "entityType": "columns",
+      "table": "keltar_usage_counter"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "window_start",
+      "entityType": "columns",
+      "table": "keltar_usage_counter"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "0",
+      "generated": null,
+      "name": "count",
+      "entityType": "columns",
+      "table": "keltar_usage_counter"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "table": "keltar_usage_counter"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "keltar_usage_event"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "account_id",
+      "entityType": "columns",
+      "table": "keltar_usage_event"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "kind",
+      "entityType": "columns",
+      "table": "keltar_usage_event"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "1",
+      "generated": null,
+      "name": "quantity",
+      "entityType": "columns",
+      "table": "keltar_usage_event"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "occurred_at",
+      "entityType": "columns",
+      "table": "keltar_usage_event"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "account_id",
+      "entityType": "columns",
+      "table": "keltar_user_state"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "type",
+      "entityType": "columns",
+      "table": "keltar_user_state"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "key",
+      "entityType": "columns",
+      "table": "keltar_user_state"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "value",
+      "entityType": "columns",
+      "table": "keltar_user_state"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "table": "keltar_user_state"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
+      "table": "keltar_webhook_event"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "type",
+      "entityType": "columns",
+      "table": "keltar_webhook_event"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "received_at",
+      "entityType": "columns",
+      "table": "keltar_webhook_event"
     },
     {
       "type": "text",
@@ -2490,9 +3058,13 @@
       "table": "workspace"
     },
     {
-      "columns": ["session_id"],
+      "columns": [
+        "session_id"
+      ],
       "tableTo": "agent_sessions",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2501,9 +3073,13 @@
       "table": "agent_messages"
     },
     {
-      "columns": ["message_id"],
+      "columns": [
+        "message_id"
+      ],
       "tableTo": "agent_messages",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2512,9 +3088,13 @@
       "table": "agent_parts"
     },
     {
-      "columns": ["session_id"],
+      "columns": [
+        "session_id"
+      ],
       "tableTo": "agent_sessions",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -2523,9 +3103,13 @@
       "table": "agent_run"
     },
     {
-      "columns": ["binding_id"],
+      "columns": [
+        "binding_id"
+      ],
       "tableTo": "agent_session_bindings",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -2534,9 +3118,13 @@
       "table": "agent_sessions"
     },
     {
-      "columns": ["last_read_run_id"],
+      "columns": [
+        "last_read_run_id"
+      ],
       "tableTo": "agent_run",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -2545,9 +3133,13 @@
       "table": "agent_sessions"
     },
     {
-      "columns": ["session_id"],
+      "columns": [
+        "session_id"
+      ],
       "tableTo": "agent_sessions",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2556,9 +3148,103 @@
       "table": "agent_todos"
     },
     {
-      "columns": ["schedule_id"],
+      "columns": [
+        "account_id"
+      ],
+      "tableTo": "keltar_account",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_keltar_api_key_account_id_keltar_account_id_fk",
+      "entityType": "fks",
+      "table": "keltar_api_key"
+    },
+    {
+      "columns": [
+        "account_id"
+      ],
+      "tableTo": "keltar_account",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_keltar_session_account_id_keltar_account_id_fk",
+      "entityType": "fks",
+      "table": "keltar_session"
+    },
+    {
+      "columns": [
+        "account_id"
+      ],
+      "tableTo": "keltar_account",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_keltar_subscription_account_id_keltar_account_id_fk",
+      "entityType": "fks",
+      "table": "keltar_subscription"
+    },
+    {
+      "columns": [
+        "account_id"
+      ],
+      "tableTo": "keltar_account",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_keltar_usage_counter_account_id_keltar_account_id_fk",
+      "entityType": "fks",
+      "table": "keltar_usage_counter"
+    },
+    {
+      "columns": [
+        "account_id"
+      ],
+      "tableTo": "keltar_account",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_keltar_usage_event_account_id_keltar_account_id_fk",
+      "entityType": "fks",
+      "table": "keltar_usage_event"
+    },
+    {
+      "columns": [
+        "account_id"
+      ],
+      "tableTo": "keltar_account",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_keltar_user_state_account_id_keltar_account_id_fk",
+      "entityType": "fks",
+      "table": "keltar_user_state"
+    },
+    {
+      "columns": [
+        "schedule_id"
+      ],
       "tableTo": "agent_schedule",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2567,9 +3253,13 @@
       "table": "agent_schedule_occurrence"
     },
     {
-      "columns": ["agent_run_id"],
+      "columns": [
+        "agent_run_id"
+      ],
       "tableTo": "agent_run",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "RESTRICT",
       "nameExplicit": false,
@@ -2578,9 +3268,13 @@
       "table": "agent_schedule_occurrence"
     },
     {
-      "columns": ["rule_id"],
+      "columns": [
+        "rule_id"
+      ],
       "tableTo": "alert_rule",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2589,9 +3283,13 @@
       "table": "alert_event"
     },
     {
-      "columns": ["chart_id"],
+      "columns": [
+        "chart_id"
+      ],
       "tableTo": "chart",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2600,9 +3298,13 @@
       "table": "chart_cell"
     },
     {
-      "columns": ["chart_id"],
+      "columns": [
+        "chart_id"
+      ],
       "tableTo": "chart",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2611,9 +3313,15 @@
       "table": "chart_link"
     },
     {
-      "columns": ["chart_id", "from_cell_id"],
+      "columns": [
+        "chart_id",
+        "from_cell_id"
+      ],
       "tableTo": "chart_cell",
-      "columnsTo": ["chart_id", "id"],
+      "columnsTo": [
+        "chart_id",
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": true,
@@ -2622,9 +3330,15 @@
       "table": "chart_link"
     },
     {
-      "columns": ["chart_id", "to_cell_id"],
+      "columns": [
+        "chart_id",
+        "to_cell_id"
+      ],
       "tableTo": "chart_cell",
-      "columnsTo": ["chart_id", "id"],
+      "columnsTo": [
+        "chart_id",
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": true,
@@ -2633,9 +3347,13 @@
       "table": "chart_link"
     },
     {
-      "columns": ["cell_id"],
+      "columns": [
+        "cell_id"
+      ],
       "tableTo": "chart_cell",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2644,9 +3362,13 @@
       "table": "chart_market_source"
     },
     {
-      "columns": ["cell_id"],
+      "columns": [
+        "cell_id"
+      ],
       "tableTo": "chart_cell",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2655,9 +3377,15 @@
       "table": "chart_pane"
     },
     {
-      "columns": ["cell_id", "pane_id"],
+      "columns": [
+        "cell_id",
+        "pane_id"
+      ],
       "tableTo": "chart_pane",
-      "columnsTo": ["cell_id", "id"],
+      "columnsTo": [
+        "cell_id",
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": true,
@@ -2666,9 +3394,15 @@
       "table": "chart_series"
     },
     {
-      "columns": ["cell_id", "market_source_id"],
+      "columns": [
+        "cell_id",
+        "market_source_id"
+      ],
       "tableTo": "chart_market_source",
-      "columnsTo": ["cell_id", "id"],
+      "columnsTo": [
+        "cell_id",
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "NO ACTION",
       "nameExplicit": true,
@@ -2677,9 +3411,13 @@
       "table": "chart_series"
     },
     {
-      "columns": ["dashboard_id"],
+      "columns": [
+        "dashboard_id"
+      ],
       "tableTo": "dashboard",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2688,9 +3426,13 @@
       "table": "chart"
     },
     {
-      "columns": ["dashboard_id"],
+      "columns": [
+        "dashboard_id"
+      ],
       "tableTo": "dashboard",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2699,9 +3441,13 @@
       "table": "dashboard_widget"
     },
     {
-      "columns": ["dashboard_id"],
+      "columns": [
+        "dashboard_id"
+      ],
       "tableTo": "dashboard",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2710,9 +3456,13 @@
       "table": "drawing"
     },
     {
-      "columns": ["chart_id"],
+      "columns": [
+        "chart_id"
+      ],
       "tableTo": "chart",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2721,9 +3471,13 @@
       "table": "indicator"
     },
     {
-      "columns": ["post_id"],
+      "columns": [
+        "post_id"
+      ],
       "tableTo": "post",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2732,9 +3486,15 @@
       "table": "post_media"
     },
     {
-      "columns": ["watchlist_id", "section_id"],
+      "columns": [
+        "watchlist_id",
+        "section_id"
+      ],
       "tableTo": "watchlist_section",
-      "columnsTo": ["watchlist_id", "id"],
+      "columnsTo": [
+        "watchlist_id",
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": true,
@@ -2743,9 +3503,13 @@
       "table": "watchlist_item"
     },
     {
-      "columns": ["watchlist_id"],
+      "columns": [
+        "watchlist_id"
+      ],
       "tableTo": "watchlist",
-      "columnsTo": ["id"],
+      "columnsTo": [
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": false,
@@ -2754,9 +3518,15 @@
       "table": "watchlist_section"
     },
     {
-      "columns": ["watchlist_id", "parent_section_id"],
+      "columns": [
+        "watchlist_id",
+        "parent_section_id"
+      ],
       "tableTo": "watchlist_section",
-      "columnsTo": ["watchlist_id", "id"],
+      "columnsTo": [
+        "watchlist_id",
+        "id"
+      ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "nameExplicit": true,
@@ -2765,231 +3535,361 @@
       "table": "watchlist_section"
     },
     {
-      "columns": ["session_id", "id"],
+      "columns": [
+        "session_id",
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_todos_pk",
       "entityType": "pks",
       "table": "agent_todos"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_permission_grants_pk",
       "table": "agent_permission_grants",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_messages_pk",
       "table": "agent_messages",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_parts_pk",
       "table": "agent_parts",
       "entityType": "pks"
     },
     {
-      "columns": ["user_id"],
+      "columns": [
+        "user_id"
+      ],
       "nameExplicit": false,
       "name": "agent_permissions_pk",
       "table": "agent_permissions",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_run_pk",
       "table": "agent_run",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_session_bindings_pk",
       "table": "agent_session_bindings",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_sessions_pk",
       "table": "agent_sessions",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "credential_pk",
       "table": "credential",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "keltar_account_pk",
+      "table": "keltar_account",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "keltar_api_key_pk",
+      "table": "keltar_api_key",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "keltar_session_pk",
+      "table": "keltar_session",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "keltar_sign_in_token_pk",
+      "table": "keltar_sign_in_token",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "account_id"
+      ],
+      "nameExplicit": false,
+      "name": "keltar_subscription_pk",
+      "table": "keltar_subscription",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "keltar_usage_event_pk",
+      "table": "keltar_usage_event",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "keltar_webhook_event_pk",
+      "table": "keltar_webhook_event",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_schedule_occurrences_pk",
       "table": "agent_schedule_occurrence",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "agent_schedule_pk",
       "table": "agent_schedule",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "alert_event_pk",
       "table": "alert_event",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "alert_rule_pk",
       "table": "alert_rule",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "chart_cell_pk",
       "table": "chart_cell",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "chart_link_pk",
       "table": "chart_link",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "chart_market_source_pk",
       "table": "chart_market_source",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "chart_pane_pk",
       "table": "chart_pane",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "chart_series_pk",
       "table": "chart_series",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "chart_pk",
       "table": "chart",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "custom_widget_pk",
       "table": "custom_widget",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "dashboard_pk",
       "table": "dashboard",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "dashboard_widget_pk",
       "table": "dashboard_widget",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "drawing_pk",
       "table": "drawing",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "indicator_pk",
       "table": "indicator",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "post_media_pk",
       "table": "post_media",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "post_pk",
       "table": "post",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "symbology_pk",
       "table": "symbology",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "trigger_pk",
       "table": "trigger",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "watchlist_item_pk",
       "table": "watchlist_item",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "watchlist_section_pk",
       "table": "watchlist_section",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "watchlist_pk",
       "table": "watchlist",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "workspace_dataset_pk",
       "table": "workspace_dataset",
       "entityType": "pks"
     },
     {
-      "columns": ["id"],
+      "columns": [
+        "id"
+      ],
       "nameExplicit": false,
       "name": "workspace_pk",
       "table": "workspace",
@@ -3226,6 +4126,166 @@
       "name": "uniq_agent_todos_position",
       "entityType": "indexes",
       "table": "agent_todos"
+    },
+    {
+      "columns": [
+        {
+          "value": "email",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_account_email_unique",
+      "entityType": "indexes",
+      "table": "keltar_account"
+    },
+    {
+      "columns": [
+        {
+          "value": "key_hash",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_api_key_hash_unique",
+      "entityType": "indexes",
+      "table": "keltar_api_key"
+    },
+    {
+      "columns": [
+        {
+          "value": "account_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_api_key_account_index",
+      "entityType": "indexes",
+      "table": "keltar_api_key"
+    },
+    {
+      "columns": [
+        {
+          "value": "token_hash",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_session_token_hash_unique",
+      "entityType": "indexes",
+      "table": "keltar_session"
+    },
+    {
+      "columns": [
+        {
+          "value": "account_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_session_account_index",
+      "entityType": "indexes",
+      "table": "keltar_session"
+    },
+    {
+      "columns": [
+        {
+          "value": "token_hash",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_sign_in_token_hash_unique",
+      "entityType": "indexes",
+      "table": "keltar_sign_in_token"
+    },
+    {
+      "columns": [
+        {
+          "value": "account_id",
+          "isExpression": false
+        },
+        {
+          "value": "kind",
+          "isExpression": false
+        },
+        {
+          "value": "window_start",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_usage_counter_unique",
+      "entityType": "indexes",
+      "table": "keltar_usage_counter"
+    },
+    {
+      "columns": [
+        {
+          "value": "account_id",
+          "isExpression": false
+        },
+        {
+          "value": "kind",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_usage_account_kind_index",
+      "entityType": "indexes",
+      "table": "keltar_usage_event"
+    },
+    {
+      "columns": [
+        {
+          "value": "occurred_at",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_usage_occurred_index",
+      "entityType": "indexes",
+      "table": "keltar_usage_event"
+    },
+    {
+      "columns": [
+        {
+          "value": "account_id",
+          "isExpression": false
+        },
+        {
+          "value": "type",
+          "isExpression": false
+        },
+        {
+          "value": "key",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "keltar_user_state_unique",
+      "entityType": "indexes",
+      "table": "keltar_user_state"
     },
     {
       "columns": [
@@ -3616,98 +4676,139 @@
       "table": "watchlist_section"
     },
     {
-      "columns": ["chart_id", "position"],
+      "columns": [
+        "chart_id",
+        "position"
+      ],
       "nameExplicit": true,
       "name": "chart_cell_position_unique",
       "entityType": "uniques",
       "table": "chart_cell"
     },
     {
-      "columns": ["chart_id", "id"],
+      "columns": [
+        "chart_id",
+        "id"
+      ],
       "nameExplicit": true,
       "name": "chart_cell_chart_id_unique",
       "entityType": "uniques",
       "table": "chart_cell"
     },
     {
-      "columns": ["chart_id", "from_cell_id", "to_cell_id"],
+      "columns": [
+        "chart_id",
+        "from_cell_id",
+        "to_cell_id"
+      ],
       "nameExplicit": true,
       "name": "chart_link_endpoints_unique",
       "entityType": "uniques",
       "table": "chart_link"
     },
     {
-      "columns": ["cell_id", "position"],
+      "columns": [
+        "cell_id",
+        "position"
+      ],
       "nameExplicit": true,
       "name": "chart_market_source_position_unique",
       "entityType": "uniques",
       "table": "chart_market_source"
     },
     {
-      "columns": ["cell_id", "id"],
+      "columns": [
+        "cell_id",
+        "id"
+      ],
       "nameExplicit": true,
       "name": "chart_market_source_cell_id_unique",
       "entityType": "uniques",
       "table": "chart_market_source"
     },
     {
-      "columns": ["cell_id", "position"],
+      "columns": [
+        "cell_id",
+        "position"
+      ],
       "nameExplicit": true,
       "name": "chart_pane_position_unique",
       "entityType": "uniques",
       "table": "chart_pane"
     },
     {
-      "columns": ["cell_id", "id"],
+      "columns": [
+        "cell_id",
+        "id"
+      ],
       "nameExplicit": true,
       "name": "chart_pane_cell_id_unique",
       "entityType": "uniques",
       "table": "chart_pane"
     },
     {
-      "columns": ["pane_id", "position"],
+      "columns": [
+        "pane_id",
+        "position"
+      ],
       "nameExplicit": true,
       "name": "chart_series_position_unique",
       "entityType": "uniques",
       "table": "chart_series"
     },
     {
-      "columns": ["kind"],
+      "columns": [
+        "kind"
+      ],
       "nameExplicit": true,
       "name": "custom_widget_kind_unique",
       "entityType": "uniques",
       "table": "custom_widget"
     },
     {
-      "columns": ["dashboard_id", "position"],
+      "columns": [
+        "dashboard_id",
+        "position"
+      ],
       "nameExplicit": true,
       "name": "dashboard_widget_position_unique",
       "entityType": "uniques",
       "table": "dashboard_widget"
     },
     {
-      "columns": ["dashboard_id", "kind"],
+      "columns": [
+        "dashboard_id",
+        "kind"
+      ],
       "nameExplicit": true,
       "name": "dashboard_widget_kind_unique",
       "entityType": "uniques",
       "table": "dashboard_widget"
     },
     {
-      "columns": ["section_id", "position"],
+      "columns": [
+        "section_id",
+        "position"
+      ],
       "nameExplicit": true,
       "name": "watchlist_item_position_unique",
       "entityType": "uniques",
       "table": "watchlist_item"
     },
     {
-      "columns": ["watchlist_id", "id"],
+      "columns": [
+        "watchlist_id",
+        "id"
+      ],
       "nameExplicit": true,
       "name": "watchlist_section_watchlist_id_unique",
       "entityType": "uniques",
       "table": "watchlist_section"
     },
     {
-      "columns": ["root"],
+      "columns": [
+        "root"
+      ],
       "nameExplicit": false,
       "name": "workspace_root_unique",
       "entityType": "uniques",
@@ -3766,6 +4867,42 @@
       "name": "credential_active_boolean",
       "entityType": "checks",
       "table": "credential"
+    },
+    {
+      "value": "length(\"email\") > 0",
+      "name": "keltar_account_email_check",
+      "entityType": "checks",
+      "table": "keltar_account"
+    },
+    {
+      "value": "\"plan\" IN ('terminal','trader','agent')",
+      "name": "keltar_subscription_plan_check",
+      "entityType": "checks",
+      "table": "keltar_subscription"
+    },
+    {
+      "value": "\"count\" >= 0",
+      "name": "keltar_usage_counter_count_check",
+      "entityType": "checks",
+      "table": "keltar_usage_counter"
+    },
+    {
+      "value": "\"quantity\" > 0",
+      "name": "keltar_usage_quantity_check",
+      "entityType": "checks",
+      "table": "keltar_usage_event"
+    },
+    {
+      "value": "\"type\" IN ('layout','watchlist','drawing')",
+      "name": "keltar_user_state_type_check",
+      "entityType": "checks",
+      "table": "keltar_user_state"
+    },
+    {
+      "value": "length(\"id\") > 0",
+      "name": "keltar_webhook_event_id_check",
+      "entityType": "checks",
+      "table": "keltar_webhook_event"
     },
     {
       "value": "\"id\" IS NOT NULL",

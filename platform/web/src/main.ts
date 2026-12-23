@@ -15,6 +15,7 @@ import { TRADINGVIEW } from "@openchart/server/access/integration/tradingview";
 
 import { clerkOriginFromPublishableKey } from "./config.ts";
 import { prepareOnboardingContent } from "./onboarding.ts";
+import { createKeltarHandler } from "@openchart/server/access/keltar/http";
 import { createWebServer } from "./server.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -119,7 +120,12 @@ async function main(): Promise<void> {
   if (!address || typeof address === "string")
     throw new Error("OpenChart server did not bind a TCP port");
 
+  const terminalDir =
+    process.env.KELTAR_TERMINAL_DIR?.trim() ||
+    resolve(repoRoot, "../KeltarHQ/terminal");
   const web = createWebServer({
+    keltar: createKeltarHandler(internal.runtime),
+    terminalDir,
     staticDir,
     token,
     publicOrigin,

@@ -566,4 +566,10 @@ export const migrations = [
     checksum:
       "f3badaa909c58d3341f0e91b31ffcaebacba3cb0411987fc546fe05ebf3525a8",
   },
+  {
+    ...(await import("./migration/20261223032242_keltar-account")).default,
+    filename: "20261223032242_keltar-account.ts",
+    checksum:
+      "0d184cd26fae90b692446b094db1dbd7a64a4246f15c8bc7e78e5efa50a68883",
+  },
 ] satisfies DatabaseMigration.RegisteredMigration[];

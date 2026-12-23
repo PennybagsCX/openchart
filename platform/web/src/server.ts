@@ -32,6 +32,13 @@ export interface WebServerOptions {
   readonly initialLocalStorage?: Readonly<Record<string, string>>;
   /** First-window app route to open at `/`, when the profile is new. */
   readonly initialPath?: string;
+  /** KeltarHQ auth/billing handler for `/api/keltar/*` (optional; absent answers 404). */
+  readonly keltar?: (
+    request: IncomingMessage,
+    response: ServerResponse,
+  ) => Promise<void>;
+  /** Directory for the KeltarHQ terminal pages served under `/terminal/*` (optional). */
+  readonly terminalDir?: string;
 }
 
 const HOP_BY_HOP = new Set([
@@ -240,6 +247,52 @@ function proxyUpgrade(
   upstream.on("close", () => socket.destroy());
 }
 
+/** Serves the KeltarHQ terminal pages under `/terminal/*` from their own directory. */
+async function serveTerminal(
+  request: IncomingMessage,
+  response: ServerResponse,
+  terminalRoot: string,
+  pathname: string,
+): Promise<void> {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    response.writeHead(405, { allow: "GET, HEAD" }).end();
+    return;
+  }
+  const relative = pathname.slice("/terminal/".length);
+  const candidate = resolve(
+    terminalRoot,
+    `.${relative === "" ? "/index.html" : `/${relative}`}`,
+  );
+  if (!candidate.startsWith(terminalRoot + sep)) {
+    response
+      .writeHead(404, { "content-type": "text/plain; charset=utf-8" })
+      .end("Not found");
+    return;
+  }
+  const info = await stat(candidate).catch(() => undefined);
+  if (!info?.isFile()) {
+    response
+      .writeHead(404, { "content-type": "text/plain; charset=utf-8" })
+      .end("Not found");
+    return;
+  }
+  response.writeHead(200, {
+    "content-type":
+      MIME_TYPES[extname(candidate).toLowerCase()] ??
+      "application/octet-stream",
+    "content-length": String(info.size),
+    "cache-control": "no-cache",
+    "x-content-type-options": "nosniff",
+  });
+  if (request.method === "HEAD") {
+    response.end();
+    return;
+  }
+  const stream = createReadStream(candidate);
+  stream.on("error", () => response.destroy());
+  stream.pipe(response);
+}
+
 /** Serves built assets, falling back to index.html (with config injected) for app routes. */
 async function serveStatic(
   request: IncomingMessage,
@@ -342,6 +395,29 @@ export function createWebServer(options: WebServerOptions) {
     }
     if (pathname === "/trpc" || pathname.startsWith("/trpc/")) {
       proxyRequest(request, response, options);
+      return;
+    }
+    if (pathname === "/api/keltar" || pathname.startsWith("/api/keltar/")) {
+      if (options.keltar) void options.keltar(request, response);
+      else
+        response
+          .writeHead(404, { "content-type": "application/json" })
+          .end(JSON.stringify({ error: "not_configured" }));
+      return;
+    }
+    if (pathname.startsWith("/terminal/") && options.terminalDir) {
+      void serveTerminal(
+        request,
+        response,
+        resolve(options.terminalDir),
+        pathname,
+      ).catch((cause: unknown) => {
+        if (!response.headersSent)
+          response.writeHead(500, {
+            "content-type": "text/plain; charset=utf-8",
+          });
+        response.end(`Terminal handler failed: ${String(cause)}`);
+      });
       return;
     }
     void serveStatic(request, response, staticRoot, config, csp).catch(

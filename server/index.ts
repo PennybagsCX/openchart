@@ -195,6 +195,8 @@ export async function createServer(
     authorize: access?.authorized,
   });
   return Object.assign(server, {
+    /** The server-lifetime Effect runtime; hosts may run KeltarHQ auth/billing handlers over it. */
+    runtime,
     /**
      * Closes Hose, HTTP, and runtime, continuing cleanup after failures.
      * @example await server.shutdown();
