@@ -54,6 +54,37 @@ Desktop is free. Bring your own AI agents and market data through TradingView,
 Yahoo Finance, Binance or local datasets. Those providers keep their own terms
 and costs. OpenChart no longer offers its own market-data service.
 
+## Hyperliquid perps (fork)
+
+This fork adds a Hyperliquid provider under `server/data/providers/hyperliquid/`
+(bars and symbology for USD-margined perps). It uses the venue's public,
+keyless endpoints: `POST https://api.hyperliquid.xyz/info` with `meta` for the
+perp list and `candleSnapshot` for candles, plus `wss://api.hyperliquid.xyz/ws`
+with a `candle` subscription for live updates. No API key or account is needed.
+It is enabled by default; disable it with `providers.hyperliquid.enabled: false`
+in settings.
+
+- Symbology: perp coin names as the venue publishes them (`BTC`, `ETH`), not
+  `BTCUSDT`; `currency` is USD and `venue` is Hyperliquid. The venue advertises
+  size precision (`szDecimals`) only, not a price tick size. The symbol is the
+  native coin name: it is never rewritten through a canonical map, so the chart
+  search shows `BTC` with venue `Hyperliquid` beside `BTCUSDT` hits from Binance.
+- Currency: perps are USD-margined, so `currency` is `USD`; this is the
+  documented assumption for the v1 provider (HL spot, not implemented, would
+  carry the real quote asset).
+- Bars: intervals `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `1d`, `1W` and `1M`
+  (`1s` is not offered). Candle reads cap at 5,000 buckets per request and
+  page. Live updates stream over the candle WebSocket.
+- No calendar: the provider declares bars and symbology only, so
+  `feed.calendar.get` reports `Feed.SourceUnavailable` for Hyperliquid (503),
+  the same honest no-calendar route Binance returns. There is no synthetic 24h
+  calendar, so the chart draws no session badge or shading for HL.
+- Rate limits: four in-flight requests with 429 backoff; the venue asked us to
+  keep to roughly one request per second.
+
+See `platform/web/README.md` for the web host. The provider layout follows the
+Binance provider under `server/data/providers/binance/`.
+
 ## Key features
 
 <table>

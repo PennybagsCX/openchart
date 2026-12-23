@@ -1,11 +1,13 @@
 // Purpose: Register data Providers and their Feed bindings once for application composition.
 import { Effect, Layer, Schema, Struct } from "effect";
 import { BinanceProvider } from "@openchart/server/data/providers/binance/binance";
+import { HyperliquidProvider } from "@openchart/server/data/providers/hyperliquid/hyperliquid";
 import { YFinanceProvider } from "@openchart/server/data/providers/yfinance/yfinance";
 import { TradingViewProvider } from "@openchart/server/data/providers/tradingview/tradingview";
 import { WorkspaceDatasetsProvider } from "@openchart/server/data/providers/local/workspace/workspace";
 export {
   BinanceProvider,
+  HyperliquidProvider,
   YFinanceProvider,
   TradingViewProvider,
   WorkspaceDatasetsProvider,
@@ -13,6 +15,7 @@ export {
 
 const providers = [
   BinanceProvider,
+  HyperliquidProvider,
   YFinanceProvider,
   TradingViewProvider,
   WorkspaceDatasetsProvider,
@@ -23,6 +26,7 @@ export const dataProviders = Effect.all(providers);
 
 const accessChecked = {
   binance: BinanceProvider,
+  hyperliquid: HyperliquidProvider,
   yfinance: YFinanceProvider,
   tradingview: TradingViewProvider,
 };

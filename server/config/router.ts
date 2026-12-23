@@ -18,6 +18,7 @@ export const Settings = Schema.Struct({
   providers: Schema.Struct({
     tradingview: ProviderSettings,
     binance: ProviderSettings,
+    hyperliquid: ProviderSettings,
     yfinance: ProviderSettings,
   }).pipe(Schema.withDecodingDefaultKey(Effect.succeed({}))),
   models: ModelsSettings.pipe(
